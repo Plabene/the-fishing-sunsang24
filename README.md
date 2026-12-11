@@ -2,9 +2,9 @@
 
 더피싱·선상24 선박 1,057척을 통합 표시합니다. 전체/더피싱/선상24 버튼, 가나다순 목록, 공통 지역 검색, 조회 후 어종 다중 선택과 공식 예약 페이지 연결을 제공합니다. 선상24는 실제 공개 월 예약표와 식별자를 확인한 35척을 기존 Cloudflare API로 조회합니다. 중앙 API의 이용 제한은 유지하며 나머지 선박은 공식 페이지에서 확인합니다. 적용 기준·실제 검증·제한 사항은 [선상24 통합 기록](mobile_pwa/INTEGRATION_SUNSANG24_KO.md)에 정리했습니다.
 
-저장소: https://github.com/Plabene/the-fishing
+저장소: https://github.com/Plabene/the-fishing-sunsang24
 
-GitHub Pages: https://plabene.github.io/the-fishing/
+GitHub Pages: https://plabene.github.io/the-fishing-sunsang24/
 
 이 저장소는 GitHub Pages 모바일 웹앱과 Cloudflare 월별 조회 API를 함께 관리합니다. 기본 목록은 더피싱 676척·선상24 380척·기존 외부 선박 1척이며, 현재 배포 분류는 제공된 JSON의 1티어 15척·2티어 18척·3티어 28척·기타 52척이며, 선택 목록 118척을 순서 그대로 적용합니다. 적용 전 기기 설정은 별도 백업하며 이후 개인 수정은 유지됩니다. 개인 티어·선택은 각 기기에 저장됩니다.
 
@@ -95,10 +95,10 @@ Set-Location 'D:\the-fishing'
 
 마지막 명령이 실행 중일 때 http://127.0.0.1:4173 에서 완성된 화면을 확인합니다. `Ctrl+C`로 종료합니다. 소스를 수정한 뒤에는 다시 빌드하고 화면을 새로 고칩니다. 이 미리보기는 로컬 PC 개발용입니다.
 
-GitHub Pages와 같은 경로로 검증하려면 빌드와 미리보기 실행 전에 다음 값을 설정하고 http://127.0.0.1:4173/the-fishing/ 에 접속합니다.
+GitHub Pages와 같은 경로로 검증하려면 빌드와 미리보기 실행 전에 다음 값을 설정하고 http://127.0.0.1:4173/the-fishing-sunsang24/ 에 접속합니다.
 
 ```powershell
-$env:PWA_BASE='/the-fishing/'
+$env:PWA_BASE='/the-fishing-sunsang24/'
 ```
 
 루트 주소의 로컬 미리보기로 돌아가려면 `$env:PWA_BASE='/'`로 설정하고 다시 빌드합니다.

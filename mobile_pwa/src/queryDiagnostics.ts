@@ -18,7 +18,7 @@ export function renderDiagnostics(target:HTMLElement,rows:LiveRow[]):void {
   if(rows.some(row=>boatPlatform(row.boat)==='sunsang24' && row.result.status==='PERMISSION_DENIED')) {
     const notice=el('div','','query-help');
     notice.append(el('strong','해당 선사의 자동 조회가 제한되어 있습니다.'),el('p','원본 사이트의 접근 정책으로 이 선사의 새 일정·잔여석을 확인할 수 없습니다. 아래 공식 예약 페이지에서 확인하세요. 다른 선사의 조회는 계속 진행합니다.'));
-    const guide=el('a','운영자용 API 연동 안내 ↗');guide.href='https://github.com/Plabene/the-fishing/blob/main/mobile_pwa/availability_api/README_KO.md#선상24-api-연동-진단과-신청';guide.target='_blank';guide.rel='noopener noreferrer';notice.append(guide);target.append(notice);
+    const guide=el('a','운영자용 API 연동 안내 ↗');guide.href='https://github.com/Plabene/the-fishing-sunsang24/blob/main/mobile_pwa/availability_api/README_KO.md#선상24-api-연동-진단과-신청';guide.target='_blank';guide.rel='noopener noreferrer';notice.append(guide);target.append(notice);
   }
   if(rows.some(row=>row.result.status==='NETWORK_OR_CORS' || row.result.status==='CORS_DENIED')) {
     const notice=el('div','','query-help');
