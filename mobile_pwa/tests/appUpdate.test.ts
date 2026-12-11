@@ -29,3 +29,18 @@ test('online navigation bypasses stale app HTML, offline still opens, API seats 
   expect(await get('https://api.workers.dev/v1/month?fresh=1','cors')).toBeUndefined();
   expect(await get('https://example.com/the-fishing/v1/month','cors')).toBeUndefined();expect(network).toHaveBeenCalledTimes(2);
 });
+
+test('new Pages path preserves an offline cache belonging to the old path during migration',async()=>{
+  const base='/the-fishing-sunsang24/',oldCache='thefishing-offline-old',outdatedCache='thefishing-offline-outdated';
+  const records=new Map([[oldCache,'/the-fishing/index.html'],[outdatedCache,base+'index.html']]);
+  const remove=vi.fn(async (_key:string)=>true),claim=vi.fn(async()=>{});
+  let activate:((event:{waitUntil:(promise:Promise<unknown>)=>void})=>void)|undefined;
+  const template=readFileSync('public/sw.js','utf8');
+  const code=template.replace('__CACHE__',JSON.stringify('thefishing-offline-current')).replace('__BASE__',JSON.stringify(base)).replace('__FILES__','[]');
+  runInNewContext(code,{caches:{keys:async()=>[...records.keys(),'thefishing-offline-current'],open:async(key:string)=>({match:async(path:string)=>records.get(key)===path}),delete:remove},self:{clients:{claim},addEventListener:(name:string,handler:typeof activate)=>{if(name==='activate') activate=handler;}}});
+  let work:Promise<unknown>|undefined;
+  activate!({waitUntil:promise=>{work=promise;}});
+  await work;
+  expect(remove.mock.calls).toEqual([[outdatedCache]]);
+  expect(claim).toHaveBeenCalledOnce();
+});
